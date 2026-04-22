@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pusat Tugas — Magister MPI — STAIN Sultan Abdurrahman Kepri</title>
+<style>
+:root{
+  --P:#0C447C;--Pm:#185FA5;--Pl:#E6F1FB;--Pd:#042C53;
+  --G:#3B6D11;--Gl:#EAF3DE;
+  --A:#854F0B;--Al:#FAEEDA;
+  --V:#533AB7;--Vl:#EEEDFE;
+  --C:#993C1D;--Cl:#FAECE7;
+  --T:#0F6E56;--Tl:#E1F5EE;
+  --K:#993556;--Kl:#FBEAF0;
+  --R:#A32D2D;--Rl:#FCEBEB;
+  --tx:#1a1a18;--tx2:#5F5E5A;--tx3:#888780;
+  --bg:#f3f2ef;--bgc:#fff;--bg2:#f8f7f4;
+  --br:rgba(0,0,0,0.10);--br2:rgba(0,0,0,0.18);
+  --rad:10px;--rad2:14px;
+  --sh:0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.6;min-height:100vh}
+
+/* ── HDR ── */
+.hdr{background:linear-gradient(135deg,var(--Pd) 0%,var(--P) 55%,var(--Pm) 100%);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.28)}
+.hdr-in{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px}
+.hlogo{width:50px;height:50px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.htxt{flex:1}
+.htitle{font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;line-height:1.3}
+.hsub{font-size:11px;opacity:.72;margin-top:2px}
+.hbadge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:4px 14px;font-size:11px;font-weight:600;white-space:nowrap}
+
+/* ── NAV ── */
+.nav{background:var(--bgc);border-bottom:0.5px solid var(--br);display:flex;padding:0 24px;gap:2px;position:sticky;top:0;z-index:60;box-shadow:0 1px 5px rgba(0,0,0,.06)}
+.nav-in{max-width:1200px;margin:0 auto;display:flex;gap:2px;width:100%}
+.ntab{padding:11px 16px;font-size:13px;font-weight:500;color:var(--tx2);cursor:pointer;border-bottom:2.5px solid transparent;transition:all .14s;white-space:nowrap;display:flex;align-items:center;gap:6px;user-select:none}
+.ntab:hover{color:var(--tx)}
+.ntab.active{color:var(--Pm);border-bottom-color:var(--Pm)}
+
+/* ── WRAP ── */
+.wrap{max-width:1200px;margin:0 auto;padding:20px 24px 50px}
+.layout2{display:grid;grid-template-columns:248px 1fr;gap:20px;align-items:start}
+.page{display:none}.page.active{display:block}
+
+/* ── SIDEBAR ── */
+.sb{display:flex;flex-direction:column;gap:12px;position:sticky;top:50px}
+.card{background:var(--bgc);border:0.5px solid var(--br);border-radius:var(--rad);box-shadow:var(--sh);overflow:hidden}
+.chd{padding:10px 14px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tx2);border-bottom:0.5px solid var(--br);background:var(--bg2)}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.si{background:var(--bg2);border-radius:8px;padding:10px;text-align:center}
+.sn{font-size:22px;font-weight:600}
+.sl{font-size:10px;color:var(--tx2);margin-top:1px}
+.mkl{padding:6px 0}
+.mki{display:flex;align-items:center;gap:9px;padding:8px 14px;cursor:pointer;border-left:2.5px solid transparent;transition:background .12s}
+.mki:hover{background:var(--bg2)}
+.mki.active{background:var(--Pl);border-left-color:var(--Pm)}
+.mkdot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.mkn{font-size:12px;flex:1;line-height:1.3}
+.mkc{font-size:10px;background:var(--bg2);border:0.5px solid var(--br);border-radius:10px;padding:1px 6px;color:var(--tx2);font-weight:600}
+.mki.active .mkc{background:var(--Pm);color:#fff;border-color:transparent}
+
+/* ── MAIN ── */
+.mc{display:flex;flex-direction:column;gap:12px}
+.tbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tbt{font-size:17px;font-weight:600;flex:1}
+.sw{position:relative}
+.si2{padding:7px 12px 7px 30px;border:0.5px solid var(--br2);border-radius:20px;font-size:12px;background:var(--bgc);width:185px;outline:none;color:var(--tx);transition:border-color .12s,box-shadow .12s}
+.si2:focus{border-color:var(--Pm);box-shadow:0 0 0 2px rgba(24,95,165,.12)}
+.sic{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:12px;height:12px;opacity:.38;pointer-events:none}
+.btn{padding:7px 15px;border-radius:20px;border:0.5px solid var(--br2);background:var(--bgc);cursor:pointer;font-size:12px;font-weight:500;color:var(--tx);transition:background .12s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn:hover{background:var(--bg2)}
+.btn:active{transform:scale(.98)}
+.btnp{background:var(--Pm);color:#fff;border-color:var(--Pm)}.btnp:hover{background:var(--P)}
+.btnd{color:var(--R);border-color:rgba(163,45,45,.3)}.btnd:hover{background:var(--Rl)}
+.btns{background:var(--T);color:#fff;border-color:var(--T)}.btns:hover{background:#085041}
+.fts{display:flex;gap:5px;flex-wrap:wrap}
+.ft{padding:5px 13px;border-radius:20px;border:0.5px solid var(--br);background:var(--bgc);cursor:pointer;font-size:11px;font-weight:500;color:var(--tx2);transition:all .12s}
+.ft:hover{border-color:var(--Pm);color:var(--Pm)}
+.ft.active{background:var(--Pm);border-color:var(--Pm);color:#fff}
+
+/* ── TUGAS CARD ── */
+.tc{background:var(--bgc);border:0.5px solid var(--br);border-radius:var(--rad);box-shadow:var(--sh);margin-bottom:10px;overflow:hidden;transition:border-color .13s,box-shadow .13s}
+.tc:hover{border-color:var(--Pm);box-shadow:0 3px 12px rgba(0,0,0,.09)}
+.tc.overdue .tc-stripe{background:var(--R)}
+.tc.soon .tc-stripe{background:var(--A)}
+.tc.done .tc-stripe{background:var(--T)}
+.tc-stripe{width:4px;flex-shrink:0;background:transparent;min-height:100%}
+.tc-flex{display:flex}
+.tc-content{flex:1;padding:14px 16px}
+.tc-top{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:start}
+.tc-ico{width:38px;height:38px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.tc-body{min-width:0}
+.tc-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.tc-mk{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;text-transform:uppercase;letter-spacing:.05em}
+.tc-type{font-size:10px;color:var(--tx2);border:0.5px solid var(--br);padding:2px 7px;border-radius:10px}
+.tc-title{font-size:14px;font-weight:600;margin-bottom:3px;line-height:1.35}
+.tc-desc{font-size:12px;color:var(--tx2);line-height:1.45}
+.tc-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.dbadge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.bov{background:var(--Rl);color:var(--R)}
+.bsn{background:var(--Al);color:var(--A)}
+.bok{background:var(--Tl);color:var(--T)}
+.bsub{background:var(--Pl);color:var(--P)}
+.tc-footer{margin-top:10px;padding-top:10px;border-top:0.5px solid var(--br);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dln{font-size:11px;color:var(--tx3);flex:1}
+
+/* ── PDF DAFTAR TUGAS SECTION ── */
+.pdf-section{margin-top:10px;padding:10px 12px;background:var(--bg2);border-radius:8px;border:0.5px solid var(--br)}
+.pdf-section-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.pdf-section-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tx2)}
+.pdf-links{display:flex;flex-direction:column;gap:5px}
+.pdf-link-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bgc);border-radius:7px;border:0.5px solid var(--br);transition:border-color .12s}
+.pdf-link-row:hover{border-color:var(--Pm);background:var(--Pl)}
+.pdf-link-icon{width:28px;height:32px;background:var(--Rl);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;position:relative}
+.pdf-link-icon::after{content:'PDF';position:absolute;bottom:2px;font-size:6px;font-weight:800;color:var(--R);letter-spacing:.04em}
+.pdf-link-info{flex:1;min-width:0}
+.pdf-link-name{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--tx)}
+.pdf-link-meta{font-size:10px;color:var(--tx3);margin-top:1px}
+.pdf-link-acts{display:flex;gap:5px;flex-shrink:0}
+.pdf-empty{font-size:12px;color:var(--tx3);text-align:center;padding:10px;font-style:italic}
+
+/* ── DOCS PAGE ── */
+.doc-item{background:var(--bgc);border:0.5px solid var(--br);border-radius:var(--rad);padding:12px 14px;display:flex;align-items:center;gap:12px;transition:border-color .12s;box-shadow:var(--sh);margin-bottom:8px}
+.doc-item:hover{border-color:var(--Pm)}
+.doc-icon{width:40px;height:46px;background:var(--Rl);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;position:relative}
+.doc-icon::after{content:'PDF';position:absolute;bottom:4px;font-size:7px;font-weight:800;color:var(--R);letter-spacing:.06em}
+.doc-info{flex:1;min-width:0}
+.doc-name{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc-meta{font-size:11px;color:var(--tx2);margin-top:3px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.doc-mk-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;text-transform:uppercase;letter-spacing:.04em}
+.doc-acts{display:flex;gap:6px;flex-shrink:0}
+
+/* ── MATKUL GRID ── */
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.mk-card{background:var(--bgc);border:0.5px solid var(--br);border-radius:var(--rad);padding:16px;box-shadow:var(--sh);transition:border-color .12s}
+.mk-card:hover{border-color:var(--Pm)}
+.mk-card-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.mk-cc{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.mk-card-name{font-size:14px;font-weight:500;line-height:1.3;flex:1}
+.mk-card-sub{font-size:11px;color:var(--tx2);margin-bottom:8px}
+.mk-dosen{font-size:11px;color:var(--tx2);padding:6px 10px;background:var(--bg2);border-radius:6px;margin-bottom:10px;border:0.5px solid var(--br)}
+.mk-stats{display:flex;gap:12px;margin-bottom:12px}
+.mk-st{font-size:11px;color:var(--tx2)}
+.mk-st b{font-weight:600;color:var(--tx)}
+.mk-acts{display:flex;gap:6px;justify-content:flex-end}
+
+/* ── UPLOAD ZONE ── */
+.upzone{border:1.5px dashed var(--br2);border-radius:var(--rad);padding:22px;text-align:center;cursor:pointer;transition:all .15s;background:var(--bgc)}
+.upzone:hover,.upzone.drag{border-color:var(--Pm);background:var(--Pl)}
+.pdf-list{display:flex;flex-direction:column;gap:5px;margin-top:8px;max-height:200px;overflow-y:auto}
+.pli{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--bg2);border-radius:6px;font-size:12px;border:0.5px solid var(--br)}
+.pli-n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pli-sz{color:var(--tx3);font-size:10px;flex-shrink:0}
+
+/* ── MODALS ── */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:400;align-items:center;justify-content:center;padding:20px}
+.ov.open{display:flex}
+.modal{background:var(--bgc);border-radius:var(--rad2);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.modal.wide{max-width:660px}
+.mhdr{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:0.5px solid var(--br);position:sticky;top:0;background:var(--bgc);border-radius:var(--rad2) var(--rad2) 0 0;z-index:1}
+.mtit{font-size:15px;font-weight:600}
+.mcl{width:28px;height:28px;border-radius:50%;background:var(--bg2);border:none;cursor:pointer;font-size:15px;color:var(--tx2);display:flex;align-items:center;justify-content:center}
+.mcl:hover{background:var(--br)}
+.mbdy{padding:18px 20px}
+.mf{margin-bottom:13px}
+.mf label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--tx2);margin-bottom:4px}
+.mf input,.mf select,.mf textarea{width:100%;padding:9px 11px;border:0.5px solid var(--br2);border-radius:7px;font-size:13px;color:var(--tx);background:var(--bgc);outline:none;font-family:inherit;transition:border-color .12s}
+.mf input:focus,.mf select:focus,.mf textarea:focus{border-color:var(--Pm);box-shadow:0 0 0 2px rgba(24,95,165,.12)}
+.mf textarea{resize:vertical;min-height:70px}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mftr{padding:12px 20px;border-top:0.5px solid var(--br);display:flex;justify-content:flex-end;gap:8px}
+
+/* ── COLOR PICKER ── */
+.cp{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0}
+.cpo{width:26px;height:26px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;transition:transform .12s}
+.cpo:hover{transform:scale(1.18)}
+.cpo.sel{border-color:#fff;box-shadow:0 0 0 2px var(--Pm)}
+
+/* ── PDF VIEWER ── */
+.pvwrap{background:var(--bg2);border-radius:var(--rad);padding:12px}
+.pvwrap iframe{border-radius:6px;border:0.5px solid var(--br);width:100%;height:440px}
+
+/* ── ANNOUNCE ── */
+.ann{background:var(--Pl);border:0.5px solid rgba(24,95,165,.25);border-radius:var(--rad);padding:11px 14px;display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--P)}
+.ann-t{font-weight:700;margin-bottom:2px;font-size:13px}
+
+/* ── EMPTY ── */
+.empty{background:var(--bgc);border:0.5px solid var(--br);border-radius:var(--rad);text-align:center;padding:40px 20px;color:var(--tx2)}
+.empty-ic{font-size:32px;margin-bottom:10px}
+.empty-t{font-size:15px;font-weight:500;color:var(--tx);margin-bottom:5px}
+
+/* ── SECTION DIVIDER ── */
+.sdiv{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tx3);padding:8px 0 4px;border-bottom:0.5px solid var(--br);margin-bottom:8px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;z-index:900;background:#1a1a18;color:#fff;padding:11px 20px;border-radius:var(--rad);font-size:12px;font-weight:500;transform:translateY(55px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* ── FOOTER ── */
+.ftr{text-align:center;padding:24px;font-size:12px;color:var(--tx3);border-top:0.5px solid var(--br);margin-top:32px;background:var(--bgc)}
+.ftr-copy{font-weight:600;color:var(--tx2);font-size:13px;margin-bottom:3px}
+.ftr-sub{font-size:11px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:800px){
+  .layout2{grid-template-columns:1fr}
+  .sb{position:static}
+  .hbadge{display:none}
+  .tc-top{grid-template-columns:38px 1fr}
+  .tc-right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+  .mrow{grid-template-columns:1fr}
+  .wrap{padding:14px 14px 30px}
+  .hdr-in{padding:12px 14px}
+  .nav{padding:0 14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hlogo">🎓</div>
+    <div class="htxt">
+      <div class="htitle">Pusat Tugas — Magister Manajemen Pendidikan Islam</div>
+      <div class="hsub">Sekolah Tinggi Agama Islam Negeri Sultan Abdurrahman — Kepri</div>
+    </div>
+    <div class="hbadge">Kelas R2 · 2025/2026</div>
+  </div>
+</header>
+
+<!-- ═══ NAV TABS ═══ -->
+<nav class="nav">
+  <div class="nav-in">
+    <div class="ntab active" onclick="goPage('tugas',this)">📋 Daftar Tugas</div>
+    <div class="ntab" onclick="goPage('dokumen',this)">📂 Semua Dokumen</div>
+    <div class="ntab" onclick="goPage('matkul',this)">🎓 Mata Kuliah</div>
+  </div>
+</nav>
+
+<!-- ═══ CONTENT ═══ -->
+<div class="wrap">
+
+  <!-- ── PAGE: TUGAS ── -->
+  <div class="page active" id="page-tugas">
+    <div class="layout2">
+      <aside class="sb">
+        <div class="card">
+          <div class="chd">Ringkasan</div>
+          <div class="stg">
+            <div class="si"><div class="sn" id="s-tot" style="color:var(--Pm)">0</div><div class="sl">Total Tugas</div></div>
+            <div class="si"><div class="sn" id="s-akt" style="color:var(--A)">0</div><div class="sl">Aktif</div></div>
+            <div class="si"><div class="sn" id="s-sel" style="color:var(--T)">0</div><div class="sl">Selesai</div></div>
+            <div class="si"><div class="sn" id="s-lew" style="color:var(--R)">0</div><div class="sl">Lewat Batas</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chd">Mata Kuliah</div>
+          <div class="mkl" id="mk-nav"></div>
+        </div>
+      </aside>
+      <main class="mc">
+        <div class="tbar">
+          <div class="tbt" id="pg-title">Semua Tugas</div>
+          <div class="sw">
+            <svg class="sic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+            <input class="si2" type="text" placeholder="Cari tugas..." id="sinp" oninput="renderTugas()">
+          </div>
+          <button class="btn btnp" onclick="openTugasModal()">＋ Tambah Tugas</button>
+        </div>
+        <div class="fts">
+          <button class="ft active" onclick="setF('semua',this)">Semua</button>
+          <button class="ft" onclick="setF('aktif',this)">Aktif</button>
+          <button class="ft" onclick="setF('segera',this)">Segera Jatuh Tempo</button>
+          <button class="ft" onclick="setF('lewat',this)">Lewat Batas</button>
+          <button class="ft" onclick="setF('selesai',this)">Selesai</button>
+        </div>
+        <div id="tugas-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ── PAGE: DOKUMEN ── -->
+  <div class="page" id="page-dokumen">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="tbar">
+        <div class="tbt">Semua Dokumen PDF</div>
+        <button class="btn btnp" onclick="openUploadModal()">⬆ Upload PDF Baru</button>
+      </div>
+      <div class="ann">
+        <div style="font-size:18px;flex-shrink:0">📌</div>
+        <div><div class="ann-t">Repositori Dokumen — Kelas R2 · 2025/2026</div>Semua file PDF dari seluruh mahasiswa tersimpan di sini, dikelompokkan per tugas dan mata kuliah.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select id="doc-fmk" onchange="renderDocs()" style="padding:6px 11px;border:0.5px solid var(--br2);border-radius:20px;font-size:12px;background:var(--bgc);outline:none;color:var(--tx)">
+          <option value="">Semua Mata Kuliah</option>
+        </select>
+        <select id="doc-fkat" onchange="renderDocs()" style="padding:6px 11px;border:0.5px solid var(--br2);border-radius:20px;font-size:12px;background:var(--bgc);outline:none;color:var(--tx)">
+          <option value="">Semua Kategori</option>
+          <option value="Tugas">Tugas</option>
+          <option value="Materi">Materi</option>
+          <option value="Referensi">Referensi</option>
+          <option value="Template">Template</option>
+          <option value="Silabus">Silabus</option>
+        </select>
+        <div class="sw">
+          <svg class="sic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <input class="si2" type="text" placeholder="Cari dokumen / nama mahasiswa..." id="doc-search" oninput="renderDocs()">
+        </div>
+        <span id="doc-count" style="font-size:12px;color:var(--tx2)"></span>
+      </div>
+      <div id="docs-list"></div>
+    </div>
+  </div>
+
+  <!-- ── PAGE: MATKUL ── -->
+  <div class="page" id="page-matkul">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="tbar">
+        <div class="tbt">Manajemen Mata Kuliah</div>
+        <button class="btn btnp" onclick="openMkModal()">＋ Tambah Mata Kuliah</button>
+      </div>
+      <div class="ann">
+        <div style="font-size:18px;flex-shrink:0">✏️</div>
+        <div><div class="ann-t">Edit Daftar Mata Kuliah Kelas R2</div>Tambah, ubah nama, kode, SKS, semester, dosen pengampu, dan warna identitas mata kuliah.</div>
+      </div>
+      <div class="mk-grid" id="mk-grid"></div>
+    </div>
+  </div>
+
+</div><!-- /wrap -->
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="ftr">
+  <div class="ftr-copy">Encik Rose &copy;copyright</div>
+  <div class="ftr-sub">Pusat Tugas — Magister Manajemen Pendidikan Islam · STAIN Sultan Abdurrahman Kepri · Kelas R2 · 2025/2026</div>
+</footer>
+
+<!-- ═══ MODAL: TUGAS ═══ -->
+<div class="ov" id="ov-tugas" onclick="clov('ov-tugas',event)">
+  <div class="modal">
+    <div class="mhdr"><div class="mtit" id="tm-title">Tambah Tugas Baru</div><button class="mcl" onclick="clM('ov-tugas')">✕</button></div>
+    <div class="mbdy">
+      <div class="mf"><label>Judul Tugas *</label><input type="text" id="tj" placeholder="Masukkan judul tugas..."></div>
+      <div class="mrow">
+        <div class="mf"><label>Mata Kuliah *</label><select id="tmk"><option value="">Pilih...</option></select></div>
+        <div class="mf"><label>Jenis Tugas</label><select id="tjn"><option value="Individu">Individu</option><option value="Kelompok">Kelompok</option><option value="Makalah">Makalah</option><option value="Presentasi">Presentasi</option><option value="Resume">Resume</option><option value="Laporan">Laporan</option></select></div>
+      </div>
+      <div class="mf"><label>Deskripsi / Instruksi</label><textarea id="td" placeholder="Jelaskan ketentuan tugas..."></textarea></div>
+      <div class="mrow">
+        <div class="mf"><label>Batas Waktu *</label><input type="datetime-local" id="tdl"></div>
+        <div class="mf"><label>Nama Dosen</label><input type="text" id="tdos" placeholder="Dr. / Prof. ..."></div>
+      </div>
+      <div class="mf">
+        <label>Upload PDF Soal / Panduan Tugas</label>
+        <div class="upzone" id="tz-drop" ondragover="dov(event,'tz-drop')" ondragleave="dlv('tz-drop')" ondrop="doPDF(event,'tugas')" onclick="document.getElementById('tz-inp').click()">
+          <div style="font-size:24px;margin-bottom:6px">📎</div>
+          <div style="font-size:13px;font-weight:500;color:var(--tx)">Klik atau drag PDF ke sini</div>
+          <div style="font-size:11px;color:var(--tx2);margin-top:3px">Format PDF · multiple file didukung</div>
+        </div>
+        <input type="file" id="tz-inp" accept=".pdf" multiple style="display:none" onchange="handleFiles(event,'tugas')">
+        <div class="pdf-list" id="tz-list"></div>
+      </div>
+    </div>
+    <div class="mftr"><button class="btn" onclick="clM('ov-tugas')">Batal</button><button class="btn btnp" onclick="simpanTugas()">Simpan Tugas</button></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: UPLOAD PDF MAHASISWA ═══ -->
+<div class="ov" id="ov-upload" onclick="clov('ov-upload',event)">
+  <div class="modal wide">
+    <div class="mhdr"><div class="mtit">Upload Dokumen PDF</div><button class="mcl" onclick="clM('ov-upload')">✕</button></div>
+    <div class="mbdy">
+      <div class="ann" style="margin-bottom:14px">
+        <div style="font-size:16px;flex-shrink:0">👋</div>
+        <div><div class="ann-t">Mahasiswa — Upload Dokumen Tugas Anda</div>Pilih mata kuliah, tugas terkait, masukkan nama, lalu upload file PDF.</div>
+      </div>
+      <div class="mrow">
+        <div class="mf"><label>Mata Kuliah *</label><select id="upmk" onchange="populateTugasSelect()"><option value="">Pilih...</option></select></div>
+        <div class="mf"><label>Tugas Terkait</label><select id="uptg"><option value="">— Pilih tugas (opsional) —</option></select></div>
+      </div>
+      <div class="mrow">
+        <div class="mf"><label>Kategori Dokumen</label><select id="upkat"><option value="Tugas">Tugas / Jawaban</option><option value="Materi">Materi Kuliah</option><option value="Referensi">Referensi</option><option value="Template">Template</option><option value="Silabus">Silabus</option><option value="Lainnya">Lainnya</option></select></div>
+        <div class="mf"><label>Nama Mahasiswa *</label><input type="text" id="upname" placeholder="Nama lengkap Anda..."></div>
+      </div>
+      <div class="mf">
+        <label>Pilih File PDF *</label>
+        <div class="upzone" id="up-drop" style="padding:28px 20px" ondragover="dov(event,'up-drop')" ondragleave="dlv('up-drop')" ondrop="doPDF(event,'up')" onclick="document.getElementById('up-inp').click()">
+          <div style="font-size:32px;margin-bottom:8px">📄</div>
+          <div style="font-size:14px;font-weight:500;color:var(--tx)">Drag &amp; drop file PDF ke sini</div>
+          <div style="font-size:12px;color:var(--tx2);margin-top:4px">atau klik untuk pilih file · multiple files didukung</div>
+          <button class="btn btnp" type="button" style="margin-top:10px" onclick="event.stopPropagation();document.getElementById('up-inp').click()">📂 Pilih File PDF</button>
+        </div>
+        <input type="file" id="up-inp" accept=".pdf" multiple style="display:none" onchange="handleFiles(event,'up')">
+        <div class="pdf-list" id="up-list"></div>
+      </div>
+    </div>
+    <div class="mftr"><button class="btn" onclick="clM('ov-upload')">Batal</button><button class="btn btns" onclick="simpanUpload()">⬆ Upload Dokumen</button></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: MATKUL ═══ -->
+<div class="ov" id="ov-mk" onclick="clov('ov-mk',event)">
+  <div class="modal">
+    <div class="mhdr"><div class="mtit" id="mkm-title">Tambah Mata Kuliah</div><button class="mcl" onclick="clM('ov-mk')">✕</button></div>
+    <div class="mbdy">
+      <div class="mf"><label>Nama Mata Kuliah *</label><input type="text" id="mknama" placeholder="Nama lengkap mata kuliah..."></div>
+      <div class="mrow">
+        <div class="mf"><label>Kode MK</label><input type="text" id="mkkode" placeholder="MPI-XXX" maxlength="12"></div>
+        <div class="mf"><label>SKS</label><input type="number" id="mksks" min="1" max="6" value="3"></div>
+      </div>
+      <div class="mrow">
+        <div class="mf"><label>Semester</label><select id="mksem"><option value="1">Semester 1</option><option value="2">Semester 2</option><option value="3">Semester 3</option><option value="4">Semester 4</option></select></div>
+        <div class="mf"><label>Dosen Pengampu</label><input type="text" id="mkdosen" placeholder="Prof. / Dr. ..."></div>
+      </div>
+      <div class="mf">
+        <label>Warna Identitas</label>
+        <div class="cp" id="cp">
+          <div class="cpo" style="background:#185FA5" data-w="#185FA5" data-bg="#E6F1FB" onclick="pickColor(this)"></div>
+          <div class="cpo" style="background:#3B6D11" data-w="#3B6D11" data-bg="#EAF3DE" onclick="pickColor(this)"></div>
+          <div class="cpo" style="background:#854F0B" data-w="#854F0B" data-bg="#FAEEDA" onclick="pickColor(this)"></div>
+          <div class="cpo" style="background:#533AB7" data-w="#533AB7" data-bg="#EEEDFE" onclick="pickColor(this)"></div>
+          <div class="cpo" style="background:#993C1D" data-w="#993C1D" data-bg="#FAECE7" onclick="pickColor(this)"></div>
+          <div class="cpo" style="background:#0F6E56" data-w="#0F6E56" data-bg="#E1F5EE" onclick="pickColor(this)"></div>
+          <div class="cpo" style="background:#993556" data-w="#993556" data-bg="#FBEAF0" onclick="pickColor(this)"></div>
+          <div class="cpo" style="background:#444441" data-w="#444441" data-bg="#F1EFE8" onclick="pickColor(this)"></div>
+          <div class="cpo" style="background:#A32D2D" data-w="#A32D2D" data-bg="#FCEBEB" onclick="pickColor(this)"></div>
+          <div class="cpo" style="background:#0C447C" data-w="#0C447C" data-bg="#DCEEFB" onclick="pickColor(this)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mftr"><button class="btn" onclick="clM('ov-mk')">Batal</button><button class="btn btnp" onclick="simpanMK()">Simpan</button></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: PDF VIEWER ═══ -->
+<div class="ov" id="ov-pdf" onclick="clov('ov-pdf',event)">
+  <div class="modal wide">
+    <div class="mhdr"><div class="mtit" id="pv-title">Pratinjau PDF</div><button class="mcl" onclick="clM('ov-pdf')">✕</button></div>
+    <div class="mbdy">
+      <div class="pvwrap"><div id="pv-ph" style="padding:50px 20px;text-align:center;color:var(--tx2);font-size:13px"></div></div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div id="pv-info" style="font-size:12px;color:var(--tx2)"></div>
+        <button class="btn btns" id="pv-dl">⬇ Unduh File</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══ STATE ═══
+let matkuls=[
+  {id:'mpi1',nama:'Manajemen Kurikulum & Pembelajaran',kode:'MPI-601',sks:3,sem:1,dosen:'Prof. Dr. Ahmad Zainul, M.Pd',w:'#185FA5',bg:'#E6F1FB'},
+  {id:'mpi2',nama:'Kepemimpinan Pendidikan Islam',kode:'MPI-602',sks:3,sem:1,dosen:'Dr. Hj. Fatimah Zahra, M.Ed',w:'#3B6D11',bg:'#EAF3DE'},
+  {id:'mpi3',nama:'Evaluasi Program Pendidikan',kode:'MPI-603',sks:3,sem:1,dosen:'Dr. Mukhlisin, M.Pd.I',w:'#854F0B',bg:'#FAEEDA'},
+  {id:'mpi4',nama:'Manajemen SDM Pendidikan',kode:'MPI-604',sks:3,sem:2,dosen:'Dr. H. Syafruddin, M.M',w:'#533AB7',bg:'#EEEDFE'},
+  {id:'mpi5',nama:'Kebijakan & Inovasi Pendidikan',kode:'MPI-605',sks:2,sem:2,dosen:'Prof. Dr. Mujib Ridwan, M.Ag',w:'#993C1D',bg:'#FAECE7'},
+  {id:'mpi6',nama:'Statistik & Metodologi Penelitian',kode:'MPI-606',sks:3,sem:2,dosen:'Dr. Rusydi Ananda, M.Pd',w:'#0F6E56',bg:'#E1F5EE'},
+  {id:'mpi7',nama:'Manajemen Keuangan Pendidikan',kode:'MPI-607',sks:2,sem:3,dosen:'Dr. Nurkholis, M.M.Pd',w:'#993556',bg:'#FBEAF0'},
+];
+let tugasData=[];
+let docsData=[];
+let fAktif='semua',mkAktif='all',eid=null,mkEid=null;
+let selColor={w:'#185FA5',bg:'#E6F1FB'};
+let pFiles={tugas:[],up:[]};
+
+// ═══ HELPERS ═══
+const gM=id=>matkuls.find(m=>m.id===id);
+const gT=id=>tugasData.find(t=>t.id===id);
+const sDL=d=>{const r=(new Date(d)-new Date())/864e5;return r<0?'lewat':r<3?'segera':'aktif'};
+const fDL=d=>{const dl=new Date(d);return dl.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+', '+dl.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})};
+const sH=d=>{const diff=new Date(d)-new Date();const h=Math.floor(diff/864e5);const j=Math.floor((diff%864e5)/36e5);if(diff<0)return Math.abs(Math.ceil(diff/864e5))+' hari lalu';if(h===0)return j+' jam lagi';if(h===1)return'Besok';return h+' hari lagi'};
+const fmtSz=b=>b<1024?b+'B':b<1048576?(b/1024).toFixed(1)+'KB':(b/1048576).toFixed(1)+'MB';
+const imap={Individu:'📝',Kelompok:'👥',Makalah:'📄',Presentasi:'📊',Resume:'📋',Laporan:'📑'};
+const katIcon={Tugas:'📋','Tugas / Jawaban':'📋',Materi:'📚',Referensi:'📖',Template:'📐',Silabus:'📜',Lainnya:'📎'};
+const uid=()=>'id-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+
+// ═══ STORAGE ═══
+function save(){
+  try{
+    const dSave=docsData.map(d=>{const{url,...rest}=d;return rest;});
+    localStorage.setItem('mpi-r2-v3',JSON.stringify({matkuls,tugasData,docsData:dSave}));
+  }catch(e){}
+}
+function load(){
+  try{
+    const raw=localStorage.getItem('mpi-r2-v3');
+    if(raw){const p=JSON.parse(raw);matkuls=p.matkuls||matkuls;tugasData=p.tugasData||[];docsData=p.docsData||[];}
+  }catch(e){}
+}
+function seed(){
+  if(tugasData.length>0)return;
+  const days=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,16);
+  tugasData=[
+    {id:'t1',j:'Makalah Konsep Manajemen Kurikulum Berbasis Kompetensi',mk:'mpi1',dl:days(7),d:'Susun makalah min. 15 halaman tentang implementasi manajemen kurikulum berbasis kompetensi di madrasah aliyah. Gunakan minimal 10 referensi terbaru.',dos:'Prof. Dr. Ahmad Zainul, M.Pd',jn:'Makalah',guideDocs:[],sub:false},
+    {id:'t2',j:'Studi Kasus Kepemimpinan Transformasional Kepala Sekolah',mk:'mpi2',dl:days(14),d:'Analisis kasus nyata kepemimpinan transformasional pada lembaga pendidikan Islam. Presentasikan dalam kelompok 3-4 orang.',dos:'Dr. Hj. Fatimah Zahra, M.Ed',jn:'Kelompok',guideDocs:[],sub:false},
+    {id:'t3',j:'Resume Bab 3 — Evaluasi Formatif dan Sumatif',mk:'mpi3',dl:days(-2),d:'Buat resume komprehensif dari Bab 3 buku referensi tentang evaluasi formatif dan sumatif program pendidikan.',dos:'Dr. Mukhlisin, M.Pd.I',jn:'Resume',guideDocs:[],sub:false},
+    {id:'t4',j:'Analisis Kebutuhan Pengembangan SDM Tenaga Pendidik',mk:'mpi4',dl:days(2),d:'Lakukan needs assessment pengembangan kompetensi guru di lembaga pendidikan Islam pilihan.',dos:'Dr. H. Syafruddin, M.M',jn:'Laporan',guideDocs:[],sub:false},
+    {id:'t5',j:'Presentasi Kebijakan Pendidikan Pesantren Era Digital',mk:'mpi5',dl:days(10),d:'Presentasikan kebijakan modernisasi pesantren di era transformasi digital. Durasi 15 menit per kelompok.',dos:'Prof. Dr. Mujib Ridwan, M.Ag',jn:'Presentasi',guideDocs:[],sub:false},
+    {id:'t6',j:'Analisis Statistik Data Pendidikan EMIS',mk:'mpi6',dl:days(5),d:'Gunakan SPSS atau R untuk menganalisis data EMIS Kemenag dan buat laporan hasilnya.',dos:'Dr. Rusydi Ananda, M.Pd',jn:'Laporan',guideDocs:[],sub:true},
+    {id:'t7',j:'Penyusunan RKAS Lembaga Pendidikan Islam',mk:'mpi7',dl:days(21),d:'Susun RKAS untuk lembaga pendidikan Islam fiktif selama satu tahun anggaran.',dos:'Dr. Nurkholis, M.M.Pd',jn:'Kelompok',guideDocs:[],sub:false},
+  ];
+}
+
+// ═══ PAGE NAV ═══
+function goPage(name,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  el.classList.add('active');
+  if(name==='tugas'){buildNav();renderTugas();}
+  else if(name==='dokumen'){fillDocFilters();renderDocs();}
+  else if(name==='matkul'){renderMKGrid();}
+}
+
+// ═══ SIDEBAR & STATS ═══
+function buildNav(){
+  const cnt={};matkuls.forEach(m=>{cnt[m.id]=0;});
+  tugasData.forEach(t=>{if(cnt[t.mk]!==undefined)cnt[t.mk]++;});
+  const all=`<div class="mki${mkAktif==='all'?' active':''}" onclick="setMK('all')"><div class="mkdot" style="background:var(--Pm)"></div><div class="mkn">Semua Mata Kuliah</div><div class="mkc">${tugasData.length}</div></div>`;
+  const items=matkuls.map(m=>`<div class="mki${mkAktif===m.id?' active':''}" onclick="setMK('${m.id}')"><div class="mkdot" style="background:${m.w}"></div><div class="mkn">${m.nama}</div><div class="mkc">${cnt[m.id]||0}</div></div>`).join('');
+  document.getElementById('mk-nav').innerHTML=all+items;
+  updStats();
+}
+function updStats(){
+  let tot=0,akt=0,sel=0,lew=0;
+  tugasData.forEach(t=>{tot++;if(t.sub)sel++;else{const s=sDL(t.dl);if(s==='lewat')lew++;else akt++;}});
+  document.getElementById('s-tot').textContent=tot;
+  document.getElementById('s-akt').textContent=akt;
+  document.getElementById('s-sel').textContent=sel;
+  document.getElementById('s-lew').textContent=lew;
+}
+
+// ═══ RENDER TUGAS ═══
+function renderTugas(){
+  const q=(document.getElementById('sinp').value||'').toLowerCase();
+  let d=[...tugasData];
+  if(mkAktif!=='all')d=d.filter(t=>t.mk===mkAktif);
+  if(fAktif!=='semua')d=d.filter(t=>{
+    if(fAktif==='selesai')return t.sub;
+    if(t.sub)return false;
+    return sDL(t.dl)===fAktif;
+  });
+  if(q)d=d.filter(t=>t.j.toLowerCase().includes(q)||t.d.toLowerCase().includes(q)||(t.dos||'').toLowerCase().includes(q));
+  d.sort((a,b)=>{if(a.sub&&!b.sub)return 1;if(!a.sub&&b.sub)return-1;return new Date(a.dl)-new Date(b.dl);});
+  const con=document.getElementById('tugas-list');
+  if(!d.length){con.innerHTML='<div class="empty"><div class="empty-ic">📭</div><div class="empty-t">Tidak ada tugas ditemukan</div><div>Ubah filter atau tambahkan tugas baru</div></div>';return;}
+  con.innerHTML=d.map(t=>buildTugasCard(t)).join('');
+}
+
+function buildTugasCard(t){
+  const m=gM(t.mk)||{nama:'—',w:'#888',bg:'#eee'};
+  const s=t.sub?'submitted':sDL(t.dl);
+  const cc=t.sub?'done':s==='lewat'?'overdue':s==='segera'?'soon':'';
+  const bc=t.sub?'bsub':s==='lewat'?'bov':s==='segera'?'bsn':'bok';
+  const bl=t.sub?'✓ Dikumpulkan':s==='lewat'?'Lewat Batas':s==='segera'?'Segera Jatuh Tempo':'Aktif';
+  const mk3=m.nama.split(' ').slice(0,3).join(' ');
+
+  // Guide docs (soal/panduan dari dosen)
+  const guideDocs=(t.guideDocs||[]).map(did=>docsData.find(x=>x.id===did)).filter(Boolean);
+  // Submission docs (jawaban dari mahasiswa)
+  const subDocs=docsData.filter(x=>x.tugasId===t.id&&x.kat!=='guide');
+
+  const guideSection=guideDocs.length?`
+    <div class="pdf-section">
+      <div class="pdf-section-hd">
+        <div class="pdf-section-title">📋 Soal / Panduan Tugas (${guideDocs.length})</div>
+      </div>
+      <div class="pdf-links">
+        ${guideDocs.map(dd=>`
+          <div class="pdf-link-row">
+            <div class="pdf-link-icon">📄</div>
+            <div class="pdf-link-info">
+              <div class="pdf-link-name">${dd.name}</div>
+              <div class="pdf-link-meta">${fmtSz(dd.size)} · Diunggah dosen</div>
+            </div>
+            <div class="pdf-link-acts">
+              <button class="btn" style="padding:3px 9px;font-size:10px" onclick="viewPDF('${dd.id}')">👁 Lihat</button>
+              <button class="btn btnp" style="padding:3px 9px;font-size:10px" onclick="dlPDF('${dd.id}')">⬇</button>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`:
+    `<div class="pdf-section"><div class="pdf-section-hd"><div class="pdf-section-title">📋 Soal / Panduan Tugas</div><button class="btn" style="padding:2px 9px;font-size:10px" onclick="openTugasModal('${t.id}')">＋ Upload PDF</button></div><div class="pdf-empty">Belum ada file panduan. Edit tugas untuk upload PDF.</div></div>`;
+
+  const subSection=`
+    <div class="pdf-section" style="margin-top:8px;border-color:rgba(29,158,117,.2);background:var(--Tl)">
+      <div class="pdf-section-hd">
+        <div class="pdf-section-title" style="color:var(--T)">📤 Dokumen Mahasiswa (${subDocs.length})</div>
+        <button class="btn btns" style="padding:2px 9px;font-size:10px" onclick="openUploadForTugas('${t.id}')">⬆ Upload</button>
+      </div>
+      ${subDocs.length?`
+      <div class="pdf-links">
+        ${subDocs.slice(0,5).map(dd=>`
+          <div class="pdf-link-row" style="background:var(--bgc)">
+            <div class="pdf-link-icon">📄</div>
+            <div class="pdf-link-info">
+              <div class="pdf-link-name">${dd.name}</div>
+              <div class="pdf-link-meta">${dd.uploader?'👤 '+dd.uploader+' · ':''}${fmtSz(dd.size)} · ${new Date(dd.date).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</div>
+            </div>
+            <div class="pdf-link-acts">
+              <button class="btn" style="padding:3px 9px;font-size:10px" onclick="viewPDF('${dd.id}')">👁 Lihat</button>
+              <button class="btn btnp" style="padding:3px 9px;font-size:10px" onclick="dlPDF('${dd.id}')">⬇</button>
+              <button class="btn btnd" style="padding:3px 8px;font-size:10px" onclick="hapusDoc('${dd.id}')">🗑</button>
+            </div>
+          </div>`).join('')}
+        ${subDocs.length>5?`<div style="font-size:11px;color:var(--tx2);text-align:center;padding:6px">+${subDocs.length-5} dokumen lainnya — <a href="#" onclick="goPage('dokumen',document.querySelector('.ntab:nth-child(2)'));return false">lihat semua</a></div>`:''}
+      </div>`:`<div class="pdf-empty">Belum ada dokumen yang diupload mahasiswa.</div>`}
+    </div>`;
+
+  return`<div class="tc ${cc}">
+    <div class="tc-flex">
+      <div class="tc-stripe"></div>
+      <div class="tc-content">
+        <div class="tc-top">
+          <div class="tc-ico" style="background:${m.bg}">${imap[t.jn]||'📝'}</div>
+          <div class="tc-body">
+            <div class="tc-meta">
+              <span class="tc-mk" style="background:${m.bg};color:${m.w}">${mk3}</span>
+              <span class="tc-type">${t.jn}</span>
+            </div>
+            <div class="tc-title">${t.j}</div>
+            ${t.d?`<div class="tc-desc">${t.d}</div>`:''}
+          </div>
+          <div class="tc-right">
+            <span class="dbadge ${bc}">${bl}</span>
+            <span style="font-size:10px;color:var(--tx3);text-align:right">${fDL(t.dl)}</span>
+            <span style="font-size:10px;color:var(--tx3)">${sH(t.dl)}</span>
+            ${!t.sub
+              ?`<button class="btn btnp" style="padding:3px 10px;font-size:10px;border-radius:5px" onclick="toggleSub('${t.id}')">Tandai Selesai</button>`
+              :`<button class="btn" style="padding:3px 10px;font-size:10px;border-radius:5px" onclick="toggleSub('${t.id}')">Batal Selesai</button>`}
+          </div>
+        </div>
+        ${guideSection}
+        ${subSection}
+        <div class="tc-footer">
+          ${t.dos?`<span class="dln">👤 ${t.dos}</span>`:'<span class="dln"></span>'}
+          <button class="btn" style="padding:3px 9px;font-size:10px;border-radius:5px" onclick="openTugasModal('${t.id}')">✏ Edit</button>
+          <button class="btn btnd" style="padding:3px 9px;font-size:10px;border-radius:5px" onclick="hapusTugas('${t.id}')">🗑 Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function setF(f,el){fAktif=f;document.querySelectorAll('.ft').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderTugas();}
+function setMK(id){mkAktif=id;const m=id==='all'?{nama:'Semua Tugas'}:(gM(id)||{nama:'Semua Tugas'});document.getElementById('pg-title').textContent=m.nama;buildNav();renderTugas();}
+function toggleSub(id){const t=gT(id);if(!t)return;t.sub=!t.sub;save();buildNav();renderTugas();toast(t.sub?'✓ Tugas ditandai selesai':'Tugas dikembalikan ke aktif');}
+function hapusTugas(id){if(!confirm('Hapus tugas ini?'))return;tugasData=tugasData.filter(x=>x.id!==id);save();buildNav();renderTugas();toast('Tugas dihapus');}
+
+// ═══ TUGAS MODAL ═══
+function fillMKSel(selId,cur){
+  const el=document.getElementById(selId);
+  el.innerHTML='<option value="">Pilih mata kuliah...</option>'+matkuls.map(m=>`<option value="${m.id}"${cur===m.id?' selected':''}>${m.nama}</option>`).join('');
+}
+function openTugasModal(id){
+  eid=id||null;pFiles.tugas=[];
+  document.getElementById('tz-list').innerHTML='';
+  document.getElementById('tm-title').textContent=id?'Edit Tugas':'Tambah Tugas Baru';
+  if(id){
+    const t=gT(id);if(!t)return;
+    document.getElementById('tj').value=t.j;
+    document.getElementById('td').value=t.d||'';
+    document.getElementById('tdos').value=t.dos||'';
+    document.getElementById('tjn').value=t.jn;
+    document.getElementById('tdl').value=new Date(t.dl).toISOString().slice(0,16);
+    fillMKSel('tmk',t.mk);
+  }else{
+    ['tj','td','tdos','tdl'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('tjn').value='Individu';
+    fillMKSel('tmk','');
+  }
+  openM('ov-tugas');
+}
+function simpanTugas(){
+  const j=document.getElementById('tj').value.trim();
+  const mk=document.getElementById('tmk').value;
+  const dl=document.getElementById('tdl').value;
+  if(!j||!mk||!dl){toast('⚠ Lengkapi judul, mata kuliah, dan batas waktu');return;}
+  const newDocs=pFiles.tugas.map(f=>({id:uid(),name:f.name,size:f.size,mk,tugasId:eid||'',kat:'guide',uploader:'Dosen',date:new Date().toISOString(),url:URL.createObjectURL(f)}));
+  docsData.push(...newDocs);
+  const docIds=newDocs.map(d=>d.id);
+  if(eid){
+    const t=gT(eid);
+    Object.assign(t,{j,mk,dl,d:document.getElementById('td').value.trim(),dos:document.getElementById('tdos').value.trim(),jn:document.getElementById('tjn').value,guideDocs:[...(t.guideDocs||[]),...docIds]});
+    toast('Tugas berhasil diperbarui');
+  }else{
+    const newId=uid();
+    newDocs.forEach(d=>d.tugasId=newId);
+    tugasData.push({id:newId,j,mk,dl,d:document.getElementById('td').value.trim(),dos:document.getElementById('tdos').value.trim(),jn:document.getElementById('tjn').value,guideDocs:docIds,sub:false});
+    toast('Tugas berhasil ditambahkan');
+  }
+  clM('ov-tugas');save();buildNav();renderTugas();
+}
+
+// ═══ UPLOAD MODAL ═══
+let preselTugasId=null;
+function populateTugasSelect(){
+  const mk=document.getElementById('upmk').value;
+  const sel=document.getElementById('uptg');
+  const filtered=tugasData.filter(t=>!mk||t.mk===mk);
+  sel.innerHTML='<option value="">— Pilih tugas (opsional) —</option>'+filtered.map(t=>`<option value="${t.id}"${t.id===preselTugasId?' selected':''}>${t.j}</option>`).join('');
+}
+function openUploadForTugas(tugasId){
+  preselTugasId=tugasId;pFiles.up=[];
+  document.getElementById('up-list').innerHTML='';
+  document.getElementById('upname').value='';
+  const t=gT(tugasId);
+  fillMKSel('upmk',t?t.mk:'');
+  populateTugasSelect();
+  if(t)document.getElementById('uptg').value=tugasId;
+  openM('ov-upload');
+}
+function openUploadModal(){
+  preselTugasId=null;pFiles.up=[];
+  document.getElementById('up-list').innerHTML='';
+  document.getElementById('upname').value='';
+  fillMKSel('upmk','');populateTugasSelect();
+  openM('ov-upload');
+}
+function simpanUpload(){
+  const mk=document.getElementById('upmk').value;
+  const nm=document.getElementById('upname').value.trim();
+  if(!mk){toast('⚠ Pilih mata kuliah terlebih dahulu');return;}
+  if(!nm){toast('⚠ Masukkan nama Anda');return;}
+  if(!pFiles.up.length){toast('⚠ Pilih minimal 1 file PDF');return;}
+  const tgId=document.getElementById('uptg').value||'';
+  const kat=document.getElementById('upkat').value;
+  const cnt=pFiles.up.length;
+  pFiles.up.forEach(f=>{
+    docsData.push({id:uid(),name:f.name,size:f.size,mk,tugasId:tgId,kat,uploader:nm,date:new Date().toISOString(),url:URL.createObjectURL(f)});
+  });
+  clM('ov-upload');save();buildNav();renderTugas();
+  toast('✓ '+cnt+' dokumen berhasil diupload oleh '+nm);
+}
+
+// ═══ RENDER DOCS ═══
+function fillDocFilters(){
+  const el=document.getElementById('doc-fmk');const cv=el.value;
+  el.innerHTML='<option value="">Semua Mata Kuliah</option>'+matkuls.map(m=>`<option value="${m.id}"${cv===m.id?' selected':''}>${m.nama}</option>`).join('');
+}
+function renderDocs(){
+  const q=(document.getElementById('doc-search').value||'').toLowerCase();
+  const mk=document.getElementById('doc-fmk').value;
+  const kat=document.getElementById('doc-fkat').value;
+  let d=[...docsData];
+  if(mk)d=d.filter(x=>x.mk===mk);
+  if(kat)d=d.filter(x=>x.kat===kat||(kat==='Tugas'&&(x.kat==='Tugas'||x.kat==='Tugas / Jawaban')));
+  if(q)d=d.filter(x=>x.name.toLowerCase().includes(q)||(x.uploader||'').toLowerCase().includes(q));
+  d.sort((a,b)=>new Date(b.date)-new Date(a.date));
+  document.getElementById('doc-count').textContent=d.length+' dokumen';
+  const con=document.getElementById('docs-list');
+  if(!d.length){con.innerHTML='<div class="empty"><div class="empty-ic">📂</div><div class="empty-t">Belum ada dokumen</div><div>Upload file PDF menggunakan tombol di atas</div></div>';return;}
+
+  // Group by mata kuliah
+  const byMK={};
+  d.forEach(doc=>{if(!byMK[doc.mk])byMK[doc.mk]=[];byMK[doc.mk].push(doc);});
+  let html='';
+  Object.entries(byMK).forEach(([mkId,docs])=>{
+    const m=gM(mkId)||{nama:'Mata Kuliah Lain',w:'#888',bg:'#eee'};
+    html+=`<div class="sdiv" style="color:${m.w}">🎓 ${m.nama}</div>`;
+    docs.forEach(doc=>{
+      const upd=new Date(doc.date).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+      const tRef=doc.tugasId?gT(doc.tugasId):null;
+      html+=`<div class="doc-item">
+        <div class="doc-icon">📄</div>
+        <div class="doc-info">
+          <div class="doc-name" title="${doc.name}">${doc.name}</div>
+          <div class="doc-meta">
+            <span class="doc-mk-badge" style="background:${m.bg};color:${m.w}">${m.nama.split(' ').slice(0,2).join(' ')}</span>
+            <span style="font-size:10px;background:var(--bg2);padding:1px 6px;border-radius:10px;border:0.5px solid var(--br)">${katIcon[doc.kat]||'📎'} ${doc.kat}</span>
+            ${tRef?`<span style="font-size:10px;color:var(--Pm)">📋 ${tRef.j.slice(0,40)}${tRef.j.length>40?'...':''}</span>`:''}
+            <span>${fmtSz(doc.size)}</span>
+            ${doc.uploader?`<span>· 👤 ${doc.uploader}</span>`:''}
+            <span>· ${upd}</span>
+          </div>
+        </div>
+        <div class="doc-acts">
+          <button class="btn" style="padding:4px 10px;font-size:11px" onclick="viewPDF('${doc.id}')">👁 Lihat</button>
+          <button class="btn btns" style="padding:4px 10px;font-size:11px" onclick="dlPDF('${doc.id}')">⬇</button>
+          <button class="btn btnd" style="padding:4px 10px;font-size:11px" onclick="hapusDoc('${doc.id}')">🗑</button>
+        </div>
+      </div>`;
+    });
+  });
+  con.innerHTML=html;
+}
+function hapusDoc(id){if(!confirm('Hapus dokumen ini?'))return;docsData=docsData.filter(x=>x.id!==id);save();renderTugas();renderDocs();toast('Dokumen dihapus');}
+
+// ═══ PDF ACTIONS ═══
+function viewPDF(id){
+  const doc=docsData.find(x=>x.id===id);if(!doc)return;
+  document.getElementById('pv-title').textContent=doc.name;
+  const m=gM(doc.mk)||{nama:'—'};
+  const t=doc.tugasId?gT(doc.tugasId):null;
+  document.getElementById('pv-info').textContent=m.nama+(t?' · '+t.j.slice(0,40):'')+' · '+fmtSz(doc.size)+(doc.uploader?' · 👤 '+doc.uploader:'');
+  const ph=document.getElementById('pv-ph');
+  if(doc.url){ph.innerHTML=`<iframe src="${doc.url}" title="${doc.name}"></iframe>`;}
+  else{ph.innerHTML='<div style="padding:60px 20px;font-size:13px;color:var(--tx2)">📄 Pratinjau tidak tersedia di sesi ini.<br><small>File ini diunggah di sesi sebelumnya.</small></div>';}
+  document.getElementById('pv-dl').onclick=()=>dlPDF(id);
+  openM('ov-pdf');
+}
+function dlPDF(id){
+  const doc=docsData.find(x=>x.id===id);
+  if(!doc||!doc.url){toast('⚠ File tidak tersedia untuk diunduh di sesi ini');return;}
+  const a=document.createElement('a');a.href=doc.url;a.download=doc.name;a.click();
+  toast('⬇ Mengunduh: '+doc.name);
+}
+
+// ═══ MATKUL ═══
+function renderMKGrid(){
+  const con=document.getElementById('mk-grid');
+  const dCnt={};const tCnt={};
+  matkuls.forEach(m=>{dCnt[m.id]=docsData.filter(d=>d.mk===m.id).length;tCnt[m.id]=tugasData.filter(t=>t.mk===m.id).length;});
+  if(!matkuls.length){con.innerHTML='<div class="empty"><div class="empty-ic">🎓</div><div class="empty-t">Belum ada mata kuliah</div></div>';return;}
+  con.innerHTML=matkuls.map(m=>`<div class="mk-card">
+    <div class="mk-card-top">
+      <div class="mk-cc" style="background:${m.w}"></div>
+      <div style="flex:1">
+        <div class="mk-card-name">${m.nama}</div>
+        <div class="mk-card-sub">${m.kode||'—'} &nbsp;·&nbsp; ${m.sks||3} SKS &nbsp;·&nbsp; Semester ${m.sem||1}</div>
+      </div>
+    </div>
+    ${m.dosen?`<div class="mk-dosen">👤 ${m.dosen}</div>`:''}
+    <div class="mk-stats">
+      <div class="mk-st"><b>${tCnt[m.id]||0}</b> tugas</div>
+      <div class="mk-st"><b>${dCnt[m.id]||0}</b> dokumen</div>
+    </div>
+    <div class="mk-acts">
+      <button class="btn" style="padding:4px 12px;font-size:11px" onclick="openMkModal('${m.id}')">✏ Edit</button>
+      <button class="btn btnd" style="padding:4px 12px;font-size:11px" onclick="hapusMK('${m.id}')">🗑 Hapus</button>
+    </div>
+  </div>`).join('');
+}
+function openMkModal(id){
+  mkEid=id||null;selColor={w:'#185FA5',bg:'#E6F1FB'};
+  document.getElementById('mkm-title').textContent=id?'Edit Mata Kuliah':'Tambah Mata Kuliah';
+  document.querySelectorAll('.cpo').forEach(e=>e.classList.remove('sel'));
+  if(id){
+    const m=matkuls.find(x=>x.id===id);if(!m)return;
+    document.getElementById('mknama').value=m.nama;
+    document.getElementById('mkkode').value=m.kode||'';
+    document.getElementById('mksks').value=m.sks||3;
+    document.getElementById('mksem').value=m.sem||1;
+    document.getElementById('mkdosen').value=m.dosen||'';
+    selColor={w:m.w,bg:m.bg};
+    const opt=document.querySelector(`.cpo[data-w="${m.w}"]`);if(opt)opt.classList.add('sel');
+  }else{
+    ['mknama','mkkode','mkdosen'].forEach(i=>document.getElementById(i).value='');
+    document.getElementById('mksks').value=3;document.getElementById('mksem').value=1;
+    document.querySelector('.cpo')?.classList.add('sel');
+  }
+  openM('ov-mk');
+}
+function hapusMK(id){
+  if(tugasData.some(t=>t.mk===id)){toast('⚠ Tidak dapat dihapus: masih ada tugas yang terkait');return;}
+  if(!confirm('Hapus mata kuliah ini?'))return;
+  matkuls=matkuls.filter(x=>x.id!==id);save();renderMKGrid();buildNav();toast('Mata kuliah dihapus');
+}
+function simpanMK(){
+  const nama=document.getElementById('mknama').value.trim();
+  if(!nama){toast('⚠ Nama mata kuliah wajib diisi');return;}
+  if(mkEid){
+    const m=matkuls.find(x=>x.id===mkEid);
+    Object.assign(m,{nama,kode:document.getElementById('mkkode').value.trim(),sks:parseInt(document.getElementById('mksks').value)||3,sem:parseInt(document.getElementById('mksem').value)||1,dosen:document.getElementById('mkdosen').value.trim(),w:selColor.w,bg:selColor.bg});
+    toast('Mata kuliah berhasil diperbarui');
+  }else{
+    matkuls.push({id:uid(),nama,kode:document.getElementById('mkkode').value.trim(),sks:parseInt(document.getElementById('mksks').value)||3,sem:parseInt(document.getElementById('mksem').value)||1,dosen:document.getElementById('mkdosen').value.trim(),w:selColor.w,bg:selColor.bg});
+    toast('Mata kuliah berhasil ditambahkan');
+  }
+  clM('ov-mk');save();renderMKGrid();buildNav();
+}
+function pickColor(el){document.querySelectorAll('.cpo').forEach(e=>e.classList.remove('sel'));el.classList.add('sel');selColor={w:el.dataset.w,bg:el.dataset.bg};}
+
+// ═══ FILE HANDLING ═══
+function handleFiles(ev,ctx){
+  Array.from(ev.target.files).forEach(f=>{if(!pFiles[ctx].find(x=>x.name===f.name))pFiles[ctx].push(f);});
+  renderPList(ctx);ev.target.value='';
+}
+function doPDF(ev,ctx){
+  ev.preventDefault();
+  const id=ctx==='tugas'?'tz-drop':'up-drop';dlv(id);
+  Array.from(ev.dataTransfer.files).filter(f=>f.type==='application/pdf').forEach(f=>{if(!pFiles[ctx].find(x=>x.name===f.name))pFiles[ctx].push(f);});
+  renderPList(ctx);
+}
+function dov(ev,id){ev.preventDefault();document.getElementById(id).classList.add('drag');}
+function dlv(id){document.getElementById(id).classList.remove('drag');}
+function renderPList(ctx){
+  const listId=ctx==='tugas'?'tz-list':'up-list';
+  document.getElementById(listId).innerHTML=pFiles[ctx].map((f,i)=>`<div class="pli"><span style="font-size:14px">📕</span><span class="pli-n">${f.name}</span><span class="pli-sz">${fmtSz(f.size)}</span><button class="btn" style="padding:1px 8px;font-size:10px;margin-left:auto" onclick="rmF('${ctx}',${i})">✕</button></div>`).join('');
+}
+function rmF(ctx,i){pFiles[ctx].splice(i,1);renderPList(ctx);}
+
+// ═══ MODAL UTILS ═══
+function openM(id){document.getElementById(id).classList.add('open');}
+function clM(id){document.getElementById(id).classList.remove('open');if(id==='ov-pdf'){document.getElementById('pv-ph').innerHTML='';}}
+function clov(id,e){if(e.target===document.getElementById(id))clM(id);}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2700);}
+
+// ═══ INIT ═══
+load();seed();buildNav();renderTugas();
+</script>
+</body>
+</html>
